@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="JoanHunter.App/JoanHunter.App.csproj" />
+  <Project Path="JoanHunter.Core/JoanHunter.Core.csproj" />
+  <Project Path="JoanHunter.Game/JoanHunter.Game.csproj" />
+  <Project Path="JoanHunter.Memory/JoanHunter.Memory.csproj" />
+  <Project Path="JoanHunter.MemoryTarget/JoanHunter.MemoryTarget.csproj" />
+  <Project Path="JoanHunter.MemoryTest/JoanHunter.MemoryTest.csproj" />
+  <Project Path="JoanHunter.Native/JoanHunter.Native.vcxproj" />
+</Solution>
