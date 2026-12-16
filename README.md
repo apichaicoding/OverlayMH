@@ -1,3 +1,19 @@
+<p align="center">
+  <img src="docs/images/joanhunter-icon.png" alt="JoanHunter App Icon" width="160">
+</p>
+
+<h1 align="center">JoanHunter</h1>
+
+<p align="center">
+  A lightweight live overlay for Monster Hunter World: Iceborne
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Version-1.0.0-blue">
+  <img src="https://img.shields.io/badge/Platform-Windows%20x64-0078D6">
+  <img src="https://img.shields.io/badge/Framework-.NET%2010-512BD4">
+</p>
+
 # JoanHunter
 
 **A lightweight live overlay for Monster Hunter World: Iceborne**
@@ -11,6 +27,7 @@ JoanHunter เป็นโปรแกรม Overlay สำหรับเกม
 JoanHunter เน้นการแสดงผลเพียง 3 ส่วนหลัก
 
 ### 1. Monster
+
 - แสดงข้อมูลมอนสเตอร์ที่ตรวจพบในเกม
 - แสดงชื่อและไอคอนมอนสเตอร์
 - แสดง HP ปัจจุบันและ HP สูงสุด
@@ -18,12 +35,14 @@ JoanHunter เน้นการแสดงผลเพียง 3 ส่วน
 - แสดงข้อมูลขนาดและ Crown ของมอนสเตอร์
 
 ### 2. Hunter
+
 - แสดงข้อมูล Hunter ในปาร์ตี้
 - รองรับ Hunter สูงสุด 4 คน
 - แสดง Damage แยกตาม Hunter
 - แสดง DPS แยกตาม Hunter
 
 ### 3. Graph
+
 - แสดงกราฟ Damage / DPS ของ Hunter
 - แยกข้อมูลตาม Hunter แต่ละคน
 - ใช้สีแยก Hunter เพื่อให้อ่านข้อมูลได้ง่าย
@@ -72,4 +91,3 @@ This project is intended for displaying game information. It reads game process 
 ## Version
 
 **JoanHunter v1.0.0**
-
