@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="JoanHunter.App/Assets/JoanHunter.png" alt="JoanHunter" width="160">
+  <img src="JoanHunter.App/Assets/JoanHunter.ico" alt="JoanHunter" width="160">
 </p>
 
 <h1 align="center">JoanHunter</h1>
