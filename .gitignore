@@ -61,3 +61,6 @@ appsettings.Local.json
 # Test results
 TestResults/
 coverage/
+
+# Published application builds
+publish/

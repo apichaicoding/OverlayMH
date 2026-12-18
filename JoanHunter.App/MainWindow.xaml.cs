@@ -45,6 +45,7 @@ namespace JoanHunter.App
 
         // Quest performance tracking
         private bool _questTrackingActive;
+        private bool _questSummaryFrozen;
         private int _currentQuestState;
         private double _currentQuestElapsedSeconds;
 
@@ -175,23 +176,19 @@ namespace JoanHunter.App
                 LogQuestState();
                 UpdateQuestTimer();
                 UpdateCenterVersionVisibility();
+
+                // Keep the final quest summary on screen.
+                // Do not read or overwrite the final Monster / Hunter / Graph data.
+                if (_questSummaryFrozen)
+                {
+                    SetGameStatus(
+                        $"LIVE DATA | {GetQuestStateName(_currentQuestState)}",
+                        GreenBrush);
+
+                    return;
+                }
+
                 UpdatePartyDamageMetrics();
-
-                // Finished: keep the last monster values on screen.
-                if (_currentQuestState >= 3 && _currentQuestState <= 5)
-                {
-                    SetGameStatus("LIVE DATA | QUEST ENDED", GreenBrush);
-                    return;
-                }
-
-                // Abandoned / quit: hide monsters.
-                if (_currentQuestState == 6 || _currentQuestState == 7)
-                {
-                    MonsterDisplays.Clear();
-                    _displayByAddress.Clear();
-                    _iconIdByAddress.Clear();
-                    return;
-                }
 
                 if (_monsterReader == null ||
                     !_monsterReader.TryReadMonsters(
@@ -356,16 +353,17 @@ namespace JoanHunter.App
                 return;
             }
 
-            // QuestState.InQuest = 2
+            // InQuest = 2
             if (questState == 2)
             {
                 if (!_questTrackingActive)
                     StartNewQuestTracking();
 
                 _questTrackingActive = true;
+                _questSummaryFrozen = false;
+
                 _currentQuestState = questState;
-                _currentQuestElapsedSeconds =
-                    Math.Max(0, elapsedSeconds);
+                _currentQuestElapsedSeconds = Math.Max(0, elapsedSeconds);
 
                 UpdateFaintCounter(questState);
 
@@ -377,26 +375,41 @@ namespace JoanHunter.App
             }
 
             _currentQuestState = questState;
-            _questTrackingActive = false;
 
-            // Success / Completed / Failed: freeze everything.
-            // Must return BEFORE StartNewQuestTracking() clears the data.
-            if (questState >= 3 && questState <= 5)
+            // Quest ended: preserve the final summary.
+            // States 3-7 are terminal quest states.
+            if (questState >= 3 && questState <= 7)
             {
+                if (_questTrackingActive)
+                {
+                    _questSummaryFrozen = true;
+                    _questTrackingActive = true;
+                }
+
                 QuestStateText.Text = GetQuestStateName(questState);
                 QuestStateText.Foreground = YellowBrush;
+
                 return;
             }
 
-            // Abandoned, quit or lobby: back to the initial view.
+            // Lobby / not in quest:
+            // Clear the previous summary and show the version screen.
+            _questTrackingActive = false;
+            _questSummaryFrozen = false;
+
             StartNewQuestTracking();
+
             ResetFaintCounter();
             ResetQuestTimer();
-            GraphEndTimeText.Text = "00:00";
+
+            if (GraphEndTimeText != null)
+                GraphEndTimeText.Text = "00:00";
         }
 
         private void StartNewQuestTracking()
         {
+            _questSummaryFrozen = false;
+            
             _totalDamage = 0;
 
             // Avoid counting HP differences from before the new quest.
@@ -422,7 +435,7 @@ namespace JoanHunter.App
 
         private void UpdatePartyDamageMetrics()
         {
-            if (!_questTrackingActive)
+            if (!_questTrackingActive || _questSummaryFrozen)
                 return;
 
             if (_partyDamageReader == null ||
@@ -533,7 +546,7 @@ namespace JoanHunter.App
         private void UpdateHunterDpsGraph(
             IReadOnlyList<(int Slot, ulong Address, string Name, int TotalDamage)> hunters)
         {
-            if (!_questTrackingActive)
+            if (!_questTrackingActive || _questSummaryFrozen)
                 return;
 
             double elapsedSeconds =
@@ -1015,6 +1028,8 @@ namespace JoanHunter.App
 
         private void ResetDamageTracking()
         {
+            _questSummaryFrozen = false;
+
             _lastMonsterHp.Clear();
             _monsterIds.Clear();
 
@@ -1204,7 +1219,7 @@ namespace JoanHunter.App
                         false)
                     .Cast<System.Reflection.AssemblyInformationalVersionAttribute>()
                     .FirstOrDefault()
-                    ?.InformationalVersion ?? "1.0.0";
+                    ?.InformationalVersion ?? "1.0.1";
 
             VersionText.Text = $"JoanHunter v{version}";
         }

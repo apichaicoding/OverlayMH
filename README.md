@@ -1,4 +1,4 @@
-<p align="center">
+﻿<p align="center">
   <img src="JoanHunter.App/Assets/JoanHunter.ico" alt="JoanHunter" width="160">
 </p>
 
@@ -54,11 +54,11 @@ JoanHunter เน้นการแสดงผลเพียง 3 ส่วน
 - Windows 10 / Windows 11 (64-bit)
 - Monster Hunter World: Iceborne (Steam)
 
-JoanHunter v1.0.0 เป็น Windows x64 Self-contained build ไม่จำเป็นต้องติดตั้ง .NET Runtime เพิ่มเติม
+JoanHunter v1.0.1 เป็น Windows x64 Self-contained build ไม่จำเป็นต้องติดตั้ง .NET Runtime เพิ่มเติม
 
 ## Installation
 
-1. ดาวน์โหลด `JoanHunter-v1.0.0-win-x64.zip` จาก GitHub Releases
+1. ดาวน์โหลด `JoanHunter-v1.0.1-win-x64.zip` จาก GitHub Releases
 2. แตกไฟล์ ZIP ไปยังโฟลเดอร์ที่ต้องการ
 3. เปิด `JoanHunter.App.exe`
 4. เปิดเกม Monster Hunter World
@@ -84,4 +84,5 @@ This project is intended for displaying game information. It reads game process 
 
 ## Version
 
-**JoanHunter v1.0.0**
+**JoanHunter v1.0.1**
+
